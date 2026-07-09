@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Segment Display Driver</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#222;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+}
+
+.display{
+    position:relative;
+    width:120px;
+    height:220px;
+}
+
+.segment{
+    position:absolute;
+    background:#333;
+    transition:0.2s;
+}
+
+.on{
+    background:red;
+    box-shadow:0 0 20px red;
+}
+
+.a,.d,.g{
+    width:70px;
+    height:15px;
+    left:25px;
+}
+
+.a{top:0;}
+.g{top:100px;}
+.d{bottom:0;}
+
+.b,.c,.e,.f{
+    width:15px;
+    height:80px;
+}
+
+.b{
+    right:0;
+    top:15px;
+}
+
+.c{
+    right:0;
+    bottom:15px;
+}
+
+.e{
+    left:0;
+    bottom:15px;
+}
+
+.f{
+    left:0;
+    top:15px;
+}
+
+input{
+    margin-top:30px;
+    padding:10px;
+    font-size:20px;
+    width:80px;
+    text-align:center;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<h2>7 Segment Display Driver</h2>
+
+<div class="display">
+<div class="segment a"></div>
+<div class="segment b"></div>
+<div class="segment c"></div>
+<div class="segment d"></div>
+<div class="segment e"></div>
+<div class="segment f"></div>
+<div class="segment g"></div>
+</div>
+
+<input type="number" id="num" min="0" max="9" placeholder="0-9">
+
+<button onclick="showDigit()">Display</button>
+
+<script>
+
+const digits = {
+0:['a','b','c','d','e','f'],
+1:['b','c'],
+2:['a','b','g','e','d'],
+3:['a','b','g','c','d'],
+4:['f','g','b','c'],
+5:['a','f','g','c','d'],
+6:['a','f','g','e','c','d'],
+7:['a','b','c'],
+8:['a','b','c','d','e','f','g'],
+9:['a','b','c','d','f','g']
+};
+
+function showDigit(){
+
+document.querySelectorAll('.segment').forEach(seg=>{
+seg.classList.remove('on');
+});
+
+let n=document.getElementById('num').value;
+
+if(digits[n]){
+digits[n].forEach(s=>{
+document.querySelector('.'+s).classList.add('on');
+});
+}
+
+}
+
+showDigit();
+
+</script>
+
+</body>
+</html>
